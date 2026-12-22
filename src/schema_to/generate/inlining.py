@@ -52,7 +52,7 @@ from schema_to.cst.json_schema import (
     ObjectSchema,
 )
 from schema_to.errors import TranspilationWarning
-from schema_to.parse._plan import ListSpec, MapSpec, SchemaSpec, sub_schema_fields
+from schema_to.parse.plan import ListSpec, MapSpec, SchemaSpec, sub_schema_fields
 from schema_to.serialize.json_schema import JsonSchemaSerializer
 
 if TYPE_CHECKING:

@@ -12,7 +12,7 @@ from types import ModuleType
 from tests.support.types import JsonLike
 
 from schema_to.cst.base import SYNTHETIC
-from schema_to.parse._plan import json_key
+from schema_to.parse.plan import json_key
 
 _NEVER_WRITTEN = frozenset({"extensions", "source_ref", "source_id", "display_name"})
 """Fields the parser fills in itself rather than reading from the document."""

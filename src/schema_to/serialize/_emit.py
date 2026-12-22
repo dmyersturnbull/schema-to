@@ -6,7 +6,7 @@ so a round trip cannot lose a keyword the parser understood,
 and a keyword added to a CST class needs no change here.
 
 Output is minimal but complete.
-A field emits no key when its value is the way the CST spells "the document did not say it" —
+A field emits no key when its value is the way the CST spells "the document did not say it":
 `None`, a `False` flag, or an empty container on a field that neither requires a value nor admits `None`.
 
 A version-gated field emits no key either,
@@ -21,11 +21,11 @@ from typing import TYPE_CHECKING, cast
 
 from schema_to.cst.base import CstNode
 from schema_to.cst.json_schema import BooleanSchema, ConstValue, DefaultValue, ObjectSchema
-from schema_to.parse._plan import SpecVersion, plan_for
+from schema_to.parse.plan import SpecVersion, plan_for
 
 if TYPE_CHECKING:
     from schema_to.core import JsonObject, JsonValue
-    from schema_to.parse._plan import FieldPlan
+    from schema_to.parse.plan import FieldPlan
 
 __all__ = ["emit_node", "emit_schema"]
 

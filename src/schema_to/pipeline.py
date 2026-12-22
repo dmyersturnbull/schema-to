@@ -12,12 +12,12 @@ full: Stage[RawDoc, JsonSchemaDocument] = parse.then(resolve)
 ```
 
 `Each` and `Flatten` lift a stage over one document to a stage over a batch of them,
-so a whole target is one composed `Stage`, not a class that re-implements the chaining:
+so a whole target is one composed `Stage`, not a class that re-implements the chaining.
+
+Where `R` is a `RawDoc` subtype and `A` is an `Artifact` subtype:
 
 ```python
-batch: Stage[Sequence[RawDoc], Sequence[Artifact]] = Each(full.then(gen).then(reify)).then(
-    Flatten()
-)
+batch: Stage[Sequence[R], Sequence[A]] = Each(full.then(gen).then(reify)).then(Flatten())
 ```
 
 ## Transpiler
@@ -25,7 +25,7 @@ batch: Stage[Sequence[RawDoc], Sequence[Artifact]] = Each(full.then(gen).then(re
 A `Transpiler` is a value, not a base class: it binds a `RawDoc` subclass to the batch
 stage that handles documents of that type.
 `Pipeline` uses the binding to dispatch each source document to the right stage at runtime.
-Building one is the composition root's job — see `schema_to.transpile.factory`.
+Building one is the composition root's job — see `schema_to.transpile.router`.
 
 ```
 Sequence[RawDoc]
@@ -387,7 +387,7 @@ class Transpiler[I: RawDoc, O: Artifact]:
     Everything specific to a target lives in the `Stage` it holds,
     and everything specific to **routing** lives in `selects`.
     Assembling the two is the composition root's job —
-    see `schema_to.transpile.factory.TranspilerRouter`.
+    see `schema_to.transpile.router.TranspilerRouter`.
 
     Documents and artifacts are related many-to-many, not one-to-one.
     One document may yield several artifacts,

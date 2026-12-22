@@ -10,9 +10,9 @@ Run these often, ignoring their output:
 Validating Python typing via `uv run ty check`.
 Detect other code issues via `uv run ruff check`.
 
-Ty should pass with no violations.
-Some Ruff violations may be acceptable; use common sense.
-Never suppress Ruff or ty rules, including with comments.
+When a Ruff or Ty violation is found, do **not** blindly suppress the rule.
+Instead, determine why the violation occurred and fix the code.
+Only suppress a rule if there is no alternative; this should be very rare.
 
 ## Testing
 

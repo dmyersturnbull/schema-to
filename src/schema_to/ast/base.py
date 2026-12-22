@@ -1,22 +1,8 @@
 """Shared primitives for all target-language AST modules."""
 
 from abc import ABC
-from enum import StrEnum, auto
 
-__all__ = ["AstNode", "DocString", "Visibility"]
-
-
-class Visibility(StrEnum):
-    """Visibility modifier applicable across multiple target languages.
-
-    Not all targets support every level;
-    generators emit the closest equivalent or omit the modifier when the concept does not apply.
-    """
-
-    PUBLIC = auto()
-    PROTECTED = auto()
-    PRIVATE = auto()
-    INTERNAL = auto()
+__all__ = ["AstNode", "DocString"]
 
 
 # ruff:ignore[abstract-base-class-without-abstract-method]  # Sealed marker; abstract identity is enforced by the type system

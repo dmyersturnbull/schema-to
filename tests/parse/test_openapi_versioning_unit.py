@@ -9,7 +9,7 @@ from dataclasses import replace
 import pytest
 from tests.support.stages import minimal_openapi, openapi_result
 
-from schema_to.parse._plan import SpecVersion
+from schema_to.parse.plan import SpecVersion
 from schema_to.result import Err, Ok
 from schema_to.serialize.openapi import OpenApiSerializer
 

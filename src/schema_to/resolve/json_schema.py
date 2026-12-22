@@ -7,7 +7,6 @@ Resolution is two-phase:
    (for URI math / anchor lookup)
    and our own CST pointer/anchor index
    (for generator lookups that return typed CST nodes).
-
 2. **Validation** (`apply`):
    walk the document's schema tree and ensure every `$ref` / `$dynamicRef` string is resolvable,
    accumulating `ResolutionError`s rather than stopping at the first failure.

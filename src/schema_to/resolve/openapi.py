@@ -35,7 +35,7 @@ from typing import TYPE_CHECKING, cast, override
 from schema_to.cst.base import CstNode
 from schema_to.cst.openapi import OpenApiDocument, Reference
 from schema_to.errors import ResolutionError, TranspilationWarning
-from schema_to.parse._plan import ListSpec, MapSpec, NodeSpec, OneOfSpec, SetSpec, plan_for
+from schema_to.parse.plan import ListSpec, MapSpec, NodeSpec, OneOfSpec, SetSpec, plan_for
 from schema_to.pipeline import RefResolver
 from schema_to.result import Err, Ok, Result
 
@@ -45,7 +45,7 @@ if TYPE_CHECKING:
     from _typeshed import DataclassInstance
 
     from schema_to.errors import TranspilationError
-    from schema_to.parse._plan import FieldSpec
+    from schema_to.parse.plan import FieldSpec
 
 __all__ = ["OpenApiRefResolver"]
 

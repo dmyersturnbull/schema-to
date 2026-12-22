@@ -11,7 +11,7 @@ from tests.support.docs import json_schema_doc, openapi_doc, schema_map_doc
 
 from schema_to.io.media_type import MediaTypes
 from schema_to.io.source import JsonSchemaRawDoc, OpenApiRawDoc, SchemaMapRawDoc
-from schema_to.transpile.factory import UnknownTargetError
+from schema_to.transpile.router import UnknownTargetError
 from schema_to.transpile.std_router import SupportedTarget, TranspilerRouter
 
 

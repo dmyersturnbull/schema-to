@@ -1,7 +1,6 @@
 """Lifting the component schemas out of an OpenAPI document, as standalone schemas.
 
-The output is a JSON Schema document per `components/schemas` entry —
-the same thing a JSON Schema file parses to —
+The output is a JSON Schema document per `components/schemas` entry,
 so anything that reads JSON Schema reads these.
 Composing this in front of the JSON Schema reifier is the `json-schema` target;
 composing it in front of a generator would be an OpenAPI-driven Pydantic or SQL target,

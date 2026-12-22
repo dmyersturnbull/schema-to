@@ -11,7 +11,7 @@ from tests.support.types import JsonLike
 
 from schema_to.core import JsonObject
 from schema_to.cst.openapi import Header, Parameter, PathItem, Reference
-from schema_to.parse._plan import plan_for
+from schema_to.parse.plan import plan_for
 from schema_to.result import Ok
 from schema_to.serialize.openapi import OpenApiSerializer
 

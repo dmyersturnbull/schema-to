@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from schema_to.parse._plan import SpecVersion
+from schema_to.parse.plan import SpecVersion
 from schema_to.serialize._emit import emit_node
 
 if TYPE_CHECKING:

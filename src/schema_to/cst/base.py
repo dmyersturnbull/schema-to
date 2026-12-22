@@ -33,7 +33,7 @@ __all__ = ["SYNTHETIC", "CstNode"]
 
 
 # Field metadata marking a field that carries no wire data — an extension bag or
-# a provenance link.  Every other field is compiled into a plan (`parse._plan`)
+# a provenance link.  Every other field is compiled into a plan (`parse.plan`)
 # from its type annotation, so a field the wire format does not describe has to
 # say so.
 SYNTHETIC: Mapping[str, bool] = {"synthetic": True}

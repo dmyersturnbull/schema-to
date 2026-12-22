@@ -197,10 +197,9 @@ type FieldSpec = (
 class SpecVersion:
     """A specification version a document declares or a field is gated on.
 
-    OpenAPI 3.1 and 3.2 are one document type told apart by a version *string*
-    in the payload, so a version cannot get its own CST the way a JSON Schema
-    dialect could.  Gating a field on a range is what lets one set of classes
-    describe both.
+    OpenAPI 3.1 and 3.2 are one document type told apart by a version *string* in the payload,
+    so a version cannot get its own CST the way a JSON Schema dialect could.
+    Gating a field on a range is what lets one set of classes describe both.
     """
 
     PATTERN: ClassVar[re.Pattern[str]] = re.compile(

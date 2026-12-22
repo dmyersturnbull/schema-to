@@ -1,6 +1,6 @@
 """Set of transpilation pipelines undertood by the CLI.
 
-Concrete analog to [schema_to.transpile.factory][];
+Concrete analog to [schema_to.transpile.router][];
 see that module for further info.
 
 The `--to` CLI option is a string that names a target format.
@@ -50,7 +50,7 @@ from schema_to.reify.sql import SqlReifier
 from schema_to.resolve.json_schema import JsonSchemaMapRefResolver, JsonSchemaRefResolver
 from schema_to.resolve.openapi import OpenApiRefResolver
 from schema_to.transpile.extract import OpenApiComponentExtractor
-from schema_to.transpile.factory import AbstractTranspilerRouter
+from schema_to.transpile.router import AbstractTranspilerRouter
 from schema_to.transpile.schema_map import SchemaMapExpander, SchemaMapMerger
 
 __all__ = ["SupportedTarget", "TranspilerRouter"]

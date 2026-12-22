@@ -16,6 +16,18 @@ match pipeline.process():
             print(err.message)
 ```
 
+## Packages
+
+- [schema_to.ast][]: abstract syntax trees for output types
+- [schema_to.cst][]: concrete syntax trees for JSON Schema and OpenAPI
+- [schema_to.generate][]: generators that transform input CSTs to output ASTs
+- [schema_to.io][]: [Sink][], [Source][], [MediaType][], [Uri][], etc.
+- [schema_to.parse][]: parsers of JSON Schema and OpenAPI
+- [schema_to.reify][]: transformers from output ASTs to actual bytes
+- [schema_to.resolve][]: utilities to navigate `$ref` and `$dynamicRef` in JSON Schema and OpenAPI
+- [schema_to.serialize][]: small module; opposite of `parse`
+- [schema_to.transpile][]:
+
 ## Module map
 
 | Module | Purpose |
@@ -44,7 +56,6 @@ match pipeline.process():
 | `schema_to.errors` | `TranspilationError` subclasses |
 """
 
-from schema_to.core import SourceRef
 from schema_to.errors import (
     GenerationError,
     ParseError,
@@ -110,7 +121,7 @@ from schema_to.result import Err, Ok, Result
 from schema_to.serialize.json_schema import JsonSchemaSerializer
 from schema_to.serialize.openapi import OpenApiSerializer
 from schema_to.transpile.extract import OpenApiComponentExtractor
-from schema_to.transpile.factory import RoutingError
+from schema_to.transpile.router import RoutingError
 from schema_to.transpile.schema_map import SchemaMapExpander, SchemaMapMerger
 from schema_to.transpile.std_router import TranspilerRouter
 
@@ -193,7 +204,6 @@ __all__ = [
     "SchemaMapExpander",
     "SchemaMapMerger",
     "SchemaValidationError",
-    "SourceRef",
     "SqlReifier",
     "Stage",
     "TemplateBodyBackend",

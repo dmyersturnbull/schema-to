@@ -37,7 +37,7 @@ from schema_to.cst.openapi import (
     ServerVariable,
     Tag,
 )
-from schema_to.parse._plan import (
+from schema_to.parse.plan import (
     EnumSpec,
     FieldPlan,
     IntSpec,

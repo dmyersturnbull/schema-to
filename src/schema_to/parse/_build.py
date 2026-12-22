@@ -27,7 +27,8 @@ from schema_to.cst.json_schema import (
     ObjectSchema,
 )
 from schema_to.errors import SchemaValidationError, TranspilationError, TranspilationWarning
-from schema_to.parse._plan import (
+from schema_to.parse._utils import enum_member
+from schema_to.parse.plan import (
     BoolSpec,
     EnumSpec,
     FieldPlan,
@@ -47,7 +48,6 @@ from schema_to.parse._plan import (
     WrapSpec,
     plan_for,
 )
-from schema_to.parse._utils import enum_member
 
 if TYPE_CHECKING:
     from schema_to.io.source import RawDoc
