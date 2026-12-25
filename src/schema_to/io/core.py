@@ -163,7 +163,7 @@ class YamlWriter(FormatWriter):
     @override
     def write(self, data: JsonValue) -> str:
         try:
-            return format_yaml(data)  # type: ignore[return-value]  # yaml12 lacks precise stubs
+            return format_yaml(data, width=None)  # type: ignore[return-value]  # yaml12 lacks precise stubs
         except (OSError, TypeError, ValueError) as e:
             raise WriteError(str(e)) from e
 
