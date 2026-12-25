@@ -7,9 +7,10 @@ from dataclasses import KW_ONLY, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
+from schema_to import DocType
 from schema_to.io.media_type import MediaType, MediaTypes
 from schema_to.io.os_errors import PathMissingError, TypedNotADirectoryError
-from schema_to.io.routing import is_schema_map, peek_doc_type
+from schema_to.io.peeking import is_schema_map, peek_doc_type
 from schema_to.io.sink import Artifact, DataSink
 from schema_to.io.source import DataSource, JsonSchemaRawDoc, OpenApiRawDoc, RawDoc, SchemaMapRawDoc
 
@@ -29,7 +30,7 @@ __all__ = [
 
 DocFormat = tuple[type[RawDoc], MediaType]
 SuffixMap = Mapping[str, DocFormat]
-PeekFn = Callable[[bytes | str], type[RawDoc] | None]
+PeekFn = Callable[[bytes], DocType | None]
 
 _DEFAULT_SUFFIX_MAP: SuffixMap = {
     ".schema.json": (JsonSchemaRawDoc, MediaTypes.json_schema),
@@ -165,7 +166,7 @@ class SchemaMapDirectorySource(DataSource):
     since these files carry no compound suffix.
     The caller selects this source explicitly rather than the pipeline sniffing for it because the distinguishing evidence is weak:
     A schema map looks like a single schema whose keywords are all unrecognised, and both are valid documents.
-    `peek_doc_type` does rule out the confusable cases (see [is_schema_map][schema_to.io.routing.is_schema_map))
+    `peek_doc_type` does rule out the confusable cases (see [is_schema_map][schema_to.io.guessing.is_schema_map))
     so files that are definitely something else are skipped rather than mis-parsed.
 
     `uri` is each file's URI, so a relative `$ref` resolves by URI math against the referring file, exactly as it does on disk.
@@ -221,12 +222,12 @@ class SchemaMapDirectorySource(DataSource):
 
 @dataclass(frozen=True, slots=True)
 class PeekingDirectorySource(DirectoryDataSource):
-    """DirectoryDataSource that uses [peek_doc_type][schema_to.io.routing.peek_doc_type] as a secondary filter.
+    """DirectoryDataSource that uses [peek_doc_type][schema_to.io.guessing.peek_doc_type] as a secondary filter.
 
     Files whose compound extension matches but whose content cannot be identified as a JSON Schema or OpenAPI document are skipped.
     """
 
-    peek_fn: ClassVar[Callable[[bytes], object] | None] = peek_doc_type
+    peek_fn: ClassVar[PeekFn | None] = peek_doc_type
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

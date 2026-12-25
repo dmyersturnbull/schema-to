@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping, MutableMapping, MutableSequence, Sequence
 from dataclasses import dataclass
+from enum import Enum, auto
 from typing import NamedTuple, Self, TypeIs, cast
 
 __all__ = [
@@ -46,16 +47,14 @@ def is_json_primitive_mapping(
     return all(isinstance(v, bool | int | float | str | None) for v in values.values())
 
 
-# ty: ignore[invalid-type-guard-definition]  # ty is wrong
-def is_json_array_limb(value: JsonValue, /) -> TypeIs[JsonArrayLimb]:
+def is_json_array_limb(value: JsonValue, /) -> TypeIs[JsonArrayLimb]:  # ty: ignore[suspicious-type-is-narrowing]
     """Returns whether the JSON `value` is a JSON array with only primitive elements."""
     return isinstance(value, MutableSequence) and all(
         isinstance(v, bool | int | float | str | None) for v in value
     )
 
 
-# ty: ignore[invalid-type-guard-definition]  # ty is wrong
-def is_json_object_limb(value: JsonValue, /) -> TypeIs[JsonObjectLimb]:
+def is_json_object_limb(value: JsonValue, /) -> TypeIs[JsonObjectLimb]:  # ty: ignore[suspicious-type-is-narrowing]
     """Returns whether the JSON `value` a JSON object with only primitive elements."""
     return (
         isinstance(value, MutableMapping)
@@ -161,3 +160,8 @@ class SourceRef:
         pointer = f":{self.json_pointer}" if self.json_pointer else ""
         start = f":{self.start}" if self.start is not None else ""
         return f"{self.uri}{pointer}{start}"
+
+
+class DocType(Enum):
+    JSON_SCHEMA = auto()
+    OPENAPI = auto()

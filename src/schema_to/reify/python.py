@@ -267,7 +267,7 @@ class PythonReifier(Reifier[PythonModule, PythonArtifact]):
     # Method stubs (for abstract methods etc.)
     # ------------------------------------------------------------------
 
-    # ruff:ignore[unused-method-argument]  # Defined for overriding.
+    # ruff:ignore[unused-method-parameter]  # Defined for overriding.
     def _emit_method_stub(self, m: FunctionDef) -> Sequence[str]:
         return ["pass"]
 

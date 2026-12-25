@@ -56,6 +56,7 @@ match pipeline.process():
 | `schema_to.errors` | `TranspilationError` subclasses |
 """
 
+from schema_to.core import DocType
 from schema_to.errors import (
     GenerationError,
     ParseError,
@@ -85,7 +86,6 @@ from schema_to.io.file import (
 )
 from schema_to.io.media_type import MediaType, MediaTypeParam, MediaTypes
 from schema_to.io.memory import InMemoryDataSink, InMemoryDataSource
-from schema_to.io.routing import DocType
 from schema_to.io.sink import (
     Artifact,
     DataSink,

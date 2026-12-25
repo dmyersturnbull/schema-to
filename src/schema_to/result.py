@@ -81,11 +81,11 @@ class Err(_Result):
     def of(cls, *errors: TranspilationError) -> Self:
         return cls(tuple(errors))
 
-    # ruff:ignore[unused-method-argument]  # Err propagates unchanged; f is part of the Result[T] interface
+    # ruff:ignore[unused-method-parameter]  # Err propagates unchanged; f is part of the Result[T] interface
     def map[T, U](self, f: Callable[[T], U]) -> Err:
         return self
 
-    # ruff:ignore[unused-method-argument]  # same — Err short-circuits
+    # ruff:ignore[unused-method-parameter]  # same — Err short-circuits
     def flat_map[T, U](self, f: Callable[[T], Ok[U] | Err]) -> Err:
         return self
 

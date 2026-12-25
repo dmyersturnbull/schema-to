@@ -138,7 +138,7 @@ class NullBodyBackend(EndpointBodyBackend):
     for operations that declare no body extension.
     """
 
-    def render(self, ctx: EndpointContext) -> EndpointBody:  # ruff:ignore[unused-method-argument]  # Subclasses might use it.
+    def render(self, ctx: EndpointContext) -> EndpointBody:  # ruff:ignore[unused-method-parameter]  # Subclasses might use it.
         return EndpointBody()
 
 

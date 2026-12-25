@@ -4,17 +4,15 @@ Called by `PeekingDirectorySource` as a content-aware secondary guard after filt
 Think: magic bytes.
 Files with compound extensions like `.openapi.json` can be checked for specific content,
 before being narrowed to their `RawDoc` subclasses.
-
-The
 """
 
-from collections.abc import Callable, Set
-from enum import Enum, auto
+from collections.abc import Set
 from typing import cast
 
+from schema_to import DocType
 from schema_to.io.core import JsonReader, ReadError, YamlReader
 
-__all__ = ["DocType", "DocTypeGuesser", "is_schema_map", "peek_doc_type"]
+__all__ = ["is_schema_map", "peek_doc_type"]
 
 _JSON_SCHEMA_KEYWORDS: Set[str] = frozenset(
     {
@@ -33,14 +31,6 @@ _JSON_SCHEMA_KEYWORDS: Set[str] = frozenset(
 )
 
 
-class DocType(Enum):
-    JSON_SCHEMA = auto()
-    OPENAPI = auto()
-
-
-DocTypeGuesser = Callable[[bytes], DocType | None]
-
-
 def peek_doc_type(content: bytes) -> DocType | None:
     """Peek at raw bytes to determine schema format without a media-type hint.
 
@@ -53,10 +43,9 @@ def peek_doc_type(content: bytes) -> DocType | None:
     data = _try_parse(content)
     if not isinstance(data, dict):
         return None
-    d = cast("dict[str, object]", data)
-    if isinstance(d.get("openapi"), str):
+    if isinstance(data.get("openapi"), str):
         return DocType.OPENAPI
-    if _JSON_SCHEMA_KEYWORDS & d.keys():
+    if _JSON_SCHEMA_KEYWORDS & data.keys():
         return DocType.JSON_SCHEMA
     return None
 

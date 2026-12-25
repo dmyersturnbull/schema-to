@@ -304,7 +304,7 @@ class DocParser[I: RawDoc, C: CstNode](Stage[I, C]):
     def apply(self, input: I) -> Result[C]:
         raise NotImplementedError
 
-    def accepts(self, doc: I) -> bool:  # ruff:ignore[unused-method-argument]  # Subclasses might use it.
+    def accepts(self, doc: I) -> bool:  # ruff:ignore[unused-method-parameter]  # Subclasses might use it.
         """Return `True` if this parser can process `doc`."""
         return True
 

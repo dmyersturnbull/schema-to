@@ -3,7 +3,8 @@
 import orjson
 import pytest
 
-from schema_to.io.routing import DocType, is_schema_map, peek_doc_type
+from schema_to import DocType
+from schema_to.io.peeking import is_schema_map, peek_doc_type
 
 
 def _json(data: object) -> bytes:

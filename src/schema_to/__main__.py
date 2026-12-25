@@ -1,5 +1,6 @@
 """CLI entry point for schema-to."""
 
+import logging
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Annotated, Final, NamedTuple, Self
@@ -12,6 +13,14 @@ from schema_to.io.source import DataSource
 from schema_to.pipeline import Pipeline
 from schema_to.result import Err, Ok
 from schema_to.transpile.std_router import SupportedTarget, TranspilerRouter
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+
+TEMPLATE_CONSUMER_KEYWORDS: Final[list[str]] = ["x-fastapi-template"]
 
 
 class NamedTemplate(NamedTuple):
@@ -35,7 +44,7 @@ cli = Typer(
     name="schema-to",
     help="Transpile JSON Schema 2020-12 and OpenAPI 3.1/3.2 into various code and documentation formats.",
     no_args_is_help=True,
-    rich_markup_mode=None,
+    add_completion=False,
     pretty_exceptions_enable=False,
 )
 ROUTER = TranspilerRouter()
@@ -45,37 +54,48 @@ ROUTER = TranspilerRouter()
 def transpile(
     paths: Annotated[list[Path], Argument(help="Input file and/or directory paths.")],
     *,
-    recursive: Annotated[
-        bool, Option("-r", "--recursive", help="Search for input files in subdirectories.")
+    recurse: Annotated[
+        bool,
+        Option("-r", "--recurse/--no-recurse", help="Search for input files in subdirectories."),
     ] = False,
-    include_hidden: Annotated[
-        bool, Option(help="Include hidden files when scanning directories.")
-    ] = False,
-    output: Annotated[Path, Option("-o", "--output", help="Output directory.")] = CWD,
-    to: Annotated[
-        SupportedTarget, Option("-t", "--to", help="Target format.")
+    hidden: Annotated[bool, Option(help="Include hidden files when scanning directories.")] = False,
+    output: Annotated[
+        Path,
+        Option(
+            "-o",
+            "--output",
+            show_default=False,
+            help="Output directory. [grey50]\\[default: .][/grey50]",
+        ),
+    ] = CWD,
+    target: Annotated[
+        SupportedTarget,
+        Option(
+            "-a",
+            "--as",
+            metavar="<enum>",
+            show_choices=False,
+            help=f"Target format. Options: {', '.join(f'[bright_yellow]{f.name.lower()}[/bright_yellow]' for f in SupportedTarget)}.",
+        ),
     ] = SupportedTarget.PASS_THRU,
     template: Annotated[
         list[NamedTemplate] | None,
         Option(
             parser=NamedTemplate.parse,
-            metavar="name=path",
-            help="Register a Jinja template to use with the extension keyword 'x-fastapi-template'.",
+            metavar="<name=path>",
+            help=f"Register a Jinja template for an extension keyword to reference."
+            f" Referencing keywords: {', '.join(f'[grey69]{k}[/grey69]' for k in TEMPLATE_CONSUMER_KEYWORDS)}.",
         ),
     ] = None,
     yaml: Annotated[bool, Option("--yaml/--json", help="Emit YAML instead of JSON.")] = False,
     schema_map: Annotated[
-        bool,
-        Option(
-            help="Assume each input file contains an JSON object mapping names to schemas. "
-            "This is a common pattern for OpenAPI components."
-        ),
+        bool, Option("--map/--single", help="Parse each input file as a map of names to schemas.")
     ] = False,
     roots: Annotated[
         list[str] | None,
         Option(
             help="Only produce output artifacts for these named schema nodes."
-            "Can be a `$defs` entry, a --schema-map schema name, or an OpenAPI component name."
+            " Can be a `$defs` entry, a --map schema name, or an OpenAPI component name."
         ),
     ] = None,
 ) -> None:
@@ -84,11 +104,9 @@ def transpile(
     root_set = frozenset(roots) if roots else None
     templates = _load_templates(template or [])
     transpilers = ROUTER.route(
-        to, output_media_type, templates=templates, roots=root_set, schema_map=schema_map
+        target, output_media_type, templates=templates, roots=root_set, schema_map=schema_map
     )
-    sources = _sources(
-        paths, recursive=recursive, schema_map=schema_map, include_hidden=include_hidden
-    )
+    sources = _sources(paths, recursive=recurse, schema_map=schema_map, include_hidden=hidden)
     pipeline = Pipeline(sources=sources, transpilers=transpilers, sink=FileDataSink(output))
     match pipeline.process():
         case Ok(summary):
