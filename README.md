@@ -1,10 +1,15 @@
 # schema-to
 
-A modern transpiler for [JSON Schema 2020-12](https://json-schema.org/) and [OpenAPI 3.1+](https://www.openapis.org/), converting schema definitions into production-ready code and database migrations.
+A modern transpiler for
+[JSON Schema 2020-12](https://json-schema.org/)
+and
+[OpenAPI 3.1+](https://www.openapis.org/),
+converting schema definitions into production-ready code and database migrations.
 
 **Status:** Early development (v0.0.1). Core transpilation pipeline under active development.
 
-Transpile JSON Schema 2020-12 into PostgreSQL DDLs, TypeScript types, and Python dataclasses/Pydantic models. Transpile OpenAPI 3.1+ into FastAPI endpoints with proper type hints.
+Transpile JSON Schema 2020-12 into PostgreSQL DDLs, TypeScript types, and Python dataclasses/Pydantic models.
+Transpile OpenAPI 3.1+ into FastAPI endpoints with proper type hints.
 
 ## Table of Contents
 
@@ -20,7 +25,9 @@ Transpile JSON Schema 2020-12 into PostgreSQL DDLs, TypeScript types, and Python
 ## Rationale
 
 [OpenAPI 3.1](https://www.openapis.org/blog/2021/02/16/migrating-from-openapi-3-0-to-3-1-0)
-introduced a critical feature: full compatibility with [JSON Schema 2020-12](https://json-schema.org/specification), the current standard.
+introduced a critical feature: full compatibility with
+[JSON Schema 2020-12](https://json-schema.org/specification),
+the current standard.
 Unfortunately, four years later, most tooling is still stuck on OpenAPI 3.0 and JSON Schema 2019-09, which lack essential modern features.
 
 **The problem:** Schema-first development requires tooling that understands current specifications. Most generators either:
@@ -39,7 +46,8 @@ Unfortunately, four years later, most tooling is still stuck on OpenAPI 3.0 and 
 
 - **Formal abstractions:** Define transformation stages explicitly and decouple them.
   Use a concrete syntax tree (CST) for input with comprehensive support for all standard keywords.
-- **Nested pipelines:** Support OpenAPI containing JSON Schema (as `schema`) and Markdown (as `description`), plus outputs that compose other formats (e.g., pg_jsonschema for JSON validation).
+- **Nested pipelines:** Support OpenAPI containing JSON Schema (as `schema`) and Markdown (as `description`),
+  plus outputs that compose other formats (e.g., pg_jsonschema for JSON validation).
 - **Multi-source:** Read from multiple files, e.g., auto-generating a table per `table-name.schema.json`.
 - **Performance:** Fast transpilation for large schemas.
 - **Simplicity:** No magic, minimal behavior-changing flags. Consistent, predictable behavior across targets.
@@ -67,7 +75,8 @@ Unfortunately, four years later, most tooling is still stuck on OpenAPI 3.0 and 
 
 ## Non-Goals
 
-- **Exhaustive feature coverage:** Keywords like `if`/`else`/`then`/`not` don't apply to all targets; we emit warnings when unsupported keywords are encountered.
+- **Exhaustive feature coverage:** Keywords like `if`/`else`/`then`/`not` don't apply to all targets;
+  we emit warnings when unsupported keywords are encountered.
 - **Every language:** PRs for additional languages are welcome, but we maintain a curated focus.
 - **Variants:** We avoid extensive target-specific variants of otherwise-supported languages.
 - **Other input formats:** Only JSON Schema and OpenAPI 3.1+; no XML, Protocol Buffers, GraphQL schemas, etc.
@@ -77,7 +86,7 @@ Unfortunately, four years later, most tooling is still stuck on OpenAPI 3.0 and 
 
 ### Command-line
 
-Install with `uv`:
+Install with uv:
 
 ```bash
 uv tool install schema-to
@@ -96,11 +105,17 @@ Requires Python 3.14+.
 The Python API emphasizes composition and immutability:
 
 **Core principles:**
-- **Pipeline first:** Define the entire transpilation pipeline before processing files. The pipeline is immutable once created.
-- **Inversion of control:** Pass sources and targets to the pipeline; let it orchestrate the stages.
-- **Separated inputs:** `JsonSchemaSource` and `OpenAPISource` provide distinct type-safe APIs for their respective formats.
-- **Immutable types:** Inputs, intermediate representations (CST, AST), and outputs are immutable. Changes produce new instances.
-- **Composable stages:** Each pipeline stage (read → resolve → generate → reify) exposes a clean API for custom extensions.
+- **Pipeline first:** Define the entire transpilation pipeline before processing files.
+  The pipeline is immutable once created.
+- **Inversion of control:**
+  Pass sources and targets to the pipeline, letting it orchestrate the stages.
+- **Separated inputs:**
+  `JsonSchemaSource` and `OpenAPISource` provide distinct type-safe APIs for their respective formats.
+- **Immutable types:**
+  Inputs, intermediate representations (CST, AST), and outputs are immutable.
+  Changes produce new instances.
+- **Composable stages:**
+  Each pipeline stage (read → resolve → generate → reify) exposes a clean API for custom extensions.
 
 ## Architecture
 
@@ -132,4 +147,4 @@ Each stage has a well-defined interface, allowing custom sources, targets, and t
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE.txt) for details.
