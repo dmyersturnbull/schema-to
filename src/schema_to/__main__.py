@@ -73,6 +73,7 @@ def transpile(
         Option(
             "-a",
             "--as",
+            parser=SupportedTarget,
             metavar="<enum>",
             show_choices=False,
             help=f"Target format. Options: {', '.join(f'[bright_yellow]{f.value}[/bright_yellow]' for f in SupportedTarget)}.",

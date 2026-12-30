@@ -57,6 +57,8 @@ __all__ = ["SupportedTarget", "TranspilerRouter"]
 
 
 class _ForgivingHyphenEnum(StrEnum):
+    """A string enum with hyphenated values that ignores case and accepts underscores."""
+
     @staticmethod
     @override
     def _generate_next_value_(name: str, start: int, count: int, last_values: list[str]) -> str:
@@ -64,11 +66,13 @@ class _ForgivingHyphenEnum(StrEnum):
 
     @classmethod
     def _missing_(cls, value: object) -> Self | None:
-        members = cls.__members__
         match value:
             case str(s):
-                s = s.upper().replace("_", "-")
-                return members.get(s)
+                # Member names use underscores, while values use hyphens.
+                if member := cls.__members__.get(s.upper().replace("-", "_")):
+                    return member
+                msg = f"{s!r} is not one of {', '.join(repr(m.value) for m in cls)}."
+                raise ValueError(msg)
         raise TypeError(value)
 
 

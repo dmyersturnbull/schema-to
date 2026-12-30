@@ -110,6 +110,20 @@ def test_cli_unsupported_target_exits_nonzero(tmp_path: Path) -> None:
     assert "Invalid value for '-a' / '--as':" in result.stderr
 
 
+@pytest.mark.parametrize("target", ["json_schema", "JSON-Schema"])
+def test_cli_target_spelling_is_forgiving(tmp_path: Path, target: str) -> None:
+    """`--as` ignores case and accepts underscores in place of hyphens."""
+    openapi = {
+        "openapi": "3.1.0",
+        "info": {"title": "Test", "version": "1.0"},
+        "components": {"schemas": {"User": {"type": "object"}}},
+    }
+    (tmp_path / "api.openapi.json").write_text(json.dumps(openapi))
+    result = _run("api.openapi.json", "--as", target, "--output", "out", cwd=tmp_path)
+    _check_retcode(result)
+    _check_files(tmp_path / "out", "User.schema.json")
+
+
 @pytest.mark.parametrize("flag", ["--help"])
 def test_cli_no_input_shows_help(flag: str) -> None:
     """Invoking with --help always succeeds."""
