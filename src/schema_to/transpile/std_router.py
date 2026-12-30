@@ -3,7 +3,7 @@
 Concrete analog to [schema_to.transpile.router][];
 see that module for further info.
 
-The `--to` CLI option is a string that names a target format.
+The `--as` CLI option is a string that names a target format.
 This module is the one place that knows which stages a target is made of,
 which keeps every other module free of target-specific wiring:
 A parser does not know what will consume its CST,

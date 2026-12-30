@@ -75,7 +75,7 @@ def transpile(
             "--as",
             metavar="<enum>",
             show_choices=False,
-            help=f"Target format. Options: {', '.join(f'[bright_yellow]{f.name.lower()}[/bright_yellow]' for f in SupportedTarget)}.",
+            help=f"Target format. Options: {', '.join(f'[bright_yellow]{f.value}[/bright_yellow]' for f in SupportedTarget)}.",
         ),
     ] = SupportedTarget.PASS_THRU,
     template: Annotated[
