@@ -36,7 +36,7 @@ def json_schema_with_defs_st(draw: st.DrawFn) -> JsonObject:
         d["description"] = draw(safe_text)
 
     # Properties: mix of direct types and $ref to defined defs.
-    prop_names = draw(st.lists(identifier, min_size=0, max_size=5, unique=True))
+    prop_names = draw(st.lists(identifier, max_size=5, unique=True))
     if prop_names:
         props: JsonObject = {}
         for prop in prop_names:
@@ -83,7 +83,7 @@ def object_schema_st(draw: st.DrawFn) -> JsonObject:
     if draw(st.booleans()):
         d["description"] = draw(safe_text)
 
-    prop_names = draw(st.lists(identifier, min_size=0, max_size=6, unique=True))
+    prop_names = draw(st.lists(identifier, max_size=6, unique=True))
     if prop_names:
         d["properties"] = {name: draw(_leaf_schema_st()) for name in prop_names}
         if draw(st.booleans()) and prop_names:
@@ -103,11 +103,11 @@ def sql_object_schema_st(draw: st.DrawFn) -> JsonObject:
     `$defs` entries (if present) are also `type: object` schemas so they each become a separate `CREATE TABLE`.
     Properties use only leaf primitive types so column type assertions are straightforward.
     """
-    def_names = draw(st.lists(identifier, min_size=0, max_size=3, unique=True))
+    def_names = draw(st.lists(identifier, max_size=3, unique=True))
 
     defs: JsonObject = {}
     for name in def_names:
-        prop_names = draw(st.lists(identifier, min_size=0, max_size=4, unique=True))
+        prop_names = draw(st.lists(identifier, max_size=4, unique=True))
         def_schema: JsonObject = {"type": "object"}
         if prop_names:
             def_schema["properties"] = {
@@ -124,7 +124,7 @@ def sql_object_schema_st(draw: st.DrawFn) -> JsonObject:
     if draw(st.booleans()):
         d["description"] = draw(safe_text)
 
-    prop_names = draw(st.lists(identifier, min_size=0, max_size=6, unique=True))
+    prop_names = draw(st.lists(identifier, max_size=6, unique=True))
     if prop_names:
         d["properties"] = {name: draw(_leaf_schema_st()) for name in prop_names}
         if draw(st.booleans()) and prop_names:

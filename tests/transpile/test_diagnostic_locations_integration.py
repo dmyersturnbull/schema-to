@@ -28,7 +28,7 @@ type _Place = tuple[str, str]
 
 def _place(location: SourceRef | None) -> _Place:
     assert location is not None
-    return (location.uri, location.json_pointer)
+    return location.uri, location.json_pointer
 
 
 def _error_places[T](result: Result[T]) -> list[_Place]:

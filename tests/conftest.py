@@ -44,8 +44,8 @@ def metadata_of(path: Path) -> TestModuleMetadata | None:
 def pytest_collection_modifyitems(items: Sequence[pytest.Item]) -> None:
     """Mark every collected item with its module's layer, failing on a module that names none."""
     metadata = {item: metadata_of(item.path) for item in items}
-    if invalid := sorted({i.path.name for i, layer in metadata.items() if layer is None}):
-        msg = f"Test module(s) do not match {_TEST_MODULE_RE.pattern}: {', '.join(invalid)}"
+    if inv := sorted({i.path.name for i, layer in metadata.items() if layer is None}):
+        msg = f"Test module(s) do not match {_TEST_MODULE_RE.pattern}: {', '.join(inv)}"
         raise pytest.UsageError(msg)
     for item, meta in metadata.items():
         if meta is not None:

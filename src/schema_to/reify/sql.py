@@ -54,7 +54,7 @@ class SqlReifier(Reifier[SqlScript, SqlArtifact]):
     def _apply(self, input: SqlScript) -> SqlArtifact:
         sql = "\n\n".join(self._emit_script(input)) + "\n"
         return SqlArtifact(
-            artifact_id=self.artifact_name, content=sql.encode("utf-8"), source_ids=input.source_ids
+            artifact_id=self.artifact_name, content=sql.encode(), source_ids=input.source_ids
         )
 
     # ------------------------------------------------------------------

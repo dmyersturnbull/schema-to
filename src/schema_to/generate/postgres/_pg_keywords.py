@@ -208,6 +208,7 @@ def read_table_keywords(extensions: Mapping[str, JsonValue], *, where: str) -> T
     """Read the schema-level `x-pg-*` keywords from `extensions`.
 
     Arguments:
+        extensions: Mapping from extension names to extension objects
         where: Human-readable name of the schema, used in error messages.
     """
     return TableKeywords(
@@ -223,6 +224,7 @@ def read_property_keywords(extensions: Mapping[str, JsonValue], *, where: str) -
     """Read the property-level `x-pg-*` keywords from `extensions`.
 
     Arguments:
+        extensions: Mapping from extension names to extension objects
         where: Human-readable name of the property, used in error messages.
     """
     return PropertyKeywords(
@@ -240,6 +242,7 @@ def read_pk_for(extensions: Mapping[str, JsonValue], *, where: str) -> str | Non
     """Read `x-pg-pk-for` from `extensions`: the table this schema is the primary key type of.
 
     Arguments:
+        extensions: Mapping from extension names to extension objects
         where: Human-readable name of the schema, used in error messages.
     """
     return _opt_str(extensions, PK_FOR, where=where)

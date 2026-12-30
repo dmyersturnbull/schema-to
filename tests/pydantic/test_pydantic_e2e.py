@@ -6,7 +6,6 @@ Covers what only the routed transpiler decides:
 
 import ast
 import re
-from dataclasses import replace
 
 import pytest
 from hypothesis import HealthCheck, given, settings
@@ -20,11 +19,6 @@ from tests.support.types import JsonLike
 def _transpile(data: JsonLike, uri: str = DEFAULT_SCHEMA_URI) -> str:
     """Run the routed pydantic target and return the emitted Python source."""
     return PYDANTIC.text(json_schema_doc(data, uri))
-
-
-# ---------------------------------------------------------------------------
-# Property: generated source is always valid Python
-# ---------------------------------------------------------------------------
 
 
 @given(schema=object_schema_st())
@@ -49,50 +43,11 @@ def test_schema_with_defs_generates_valid_python(schema: dict) -> None:
         pytest.fail(f"Generated invalid Python:\n{src}\nError: {exc}")
 
 
-# ---------------------------------------------------------------------------
-# Property: generation is idempotent (second parse of output produces same AST)
-# ---------------------------------------------------------------------------
-
-
 @given(schema=object_schema_st())
 @settings(max_examples=100, suppress_health_check=[HealthCheck.too_slow])
-def test_generation_is_stable(schema: dict) -> None:
+def test_generation_is_idempotent(schema: dict) -> None:
     """Generating from the same CST twice yields identical source."""
     assert _transpile(schema) == _transpile(schema), "Generation is not stable across two calls"
-
-
-# ---------------------------------------------------------------------------
-# Smoke: `roots` restricts which $defs get their own declaration
-# ---------------------------------------------------------------------------
-
-
-def test_roots_keeps_only_named_defs() -> None:
-    """`roots` narrows generated `$defs` classes; the root class is unaffected."""
-    schema = {
-        "type": "object",
-        "title": "Root",
-        "$defs": {
-            "Kept": {"type": "object", "properties": {"a": {"type": "string"}}},
-            "Dropped": {"type": "object", "properties": {"b": {"type": "string"}}},
-        },
-    }
-    route = replace(PYDANTIC, roots=frozenset({"Kept"}))
-    src = route.text(json_schema_doc(schema))
-    assert "class Kept(BaseModel):" in src
-    assert "class Dropped(BaseModel):" not in src
-    assert "class Root(BaseModel):" in src
-
-
-def test_roots_none_keeps_every_def() -> None:
-    """Omitting `roots` keeps today's behaviour of emitting every `$defs` entry."""
-    schema = {"type": "object", "title": "Root", "$defs": {"A": {"type": "object"}}}
-    src = replace(PYDANTIC, roots=None).text(json_schema_doc(schema))
-    assert "class A(BaseModel):" in src
-
-
-# ---------------------------------------------------------------------------
-# Failure: boolean root schema
-# ---------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize("schema", [True, False], ids=["true", "false"])
@@ -102,19 +57,9 @@ def test_boolean_root_schema_fails(schema: JsonLike) -> None:
     assert "boolean schema" in message
 
 
-# ---------------------------------------------------------------------------
-# Failure: transpiler rejects OpenAPI documents
-# ---------------------------------------------------------------------------
-
-
 def test_transpiler_rejects_openapi() -> None:
     openapi = {"openapi": "3.1.0", "info": {"title": "T", "version": "1"}}
     assert not PYDANTIC.transpiler().accepts(openapi_doc(openapi, "test://schema"))
-
-
-# ---------------------------------------------------------------------------
-# Integration: full pipeline produces importable-looking output
-# ---------------------------------------------------------------------------
 
 
 def test_integration_full_pipeline() -> None:

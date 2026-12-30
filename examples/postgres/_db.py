@@ -7,7 +7,7 @@ Replace `get_db` with a real provider before serving traffic;
 for example, you might use one backed by a `psycopg_pool.AsyncConnectionPool`.
 """
 
-
+from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:

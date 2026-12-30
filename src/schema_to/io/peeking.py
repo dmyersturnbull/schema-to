@@ -7,7 +7,6 @@ before being narrowed to their `RawDoc` subclasses.
 """
 
 from collections.abc import Set
-from typing import cast
 
 from schema_to import DocType
 from schema_to.io.core import JsonReader, ReadError, YamlReader
@@ -69,12 +68,11 @@ def is_schema_map(content: bytes) -> bool:
     data = _try_parse(content)
     if not isinstance(data, dict):
         return False
-    top = cast("dict[str, object]", data)
-    if isinstance(top.get("openapi"), str) or _JSON_SCHEMA_KEYWORDS & top.keys():
+    if isinstance(data.get("openapi"), str) or _JSON_SCHEMA_KEYWORDS & data.keys():
         return False
     return any(
-        isinstance(entry, dict) and _JSON_SCHEMA_KEYWORDS & cast("dict[str, object]", entry).keys()
-        for entry in top.values()
+        isinstance(entry, dict) and _JSON_SCHEMA_KEYWORDS & entry.keys()
+        for entry in data.values()
     )
 
 

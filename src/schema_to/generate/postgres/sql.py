@@ -234,9 +234,7 @@ class ColumnBuilder:
         # so every `$ref` below this column has to be resolved away first.
         standalone = SchemaFlattener(resolver=self.resolver).inline(schema)
         self._warnings.extend(standalone.warnings)
-        schema_json = orjson.dumps(JsonSchemaSerializer().serialize(standalone.schema)).decode(
-            "utf-8"
-        )
+        schema_json = orjson.dumps(JsonSchemaSerializer().serialize(standalone.schema)).decode()
         fn = "jsonb_matches_schema" if data_type.base == PgDataType.JSONB else "json_matches_schema"
         escaped = schema_json.replace("'", "''")
         json_check = f"{fn}('{escaped}', {col_name})"

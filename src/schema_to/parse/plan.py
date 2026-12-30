@@ -32,8 +32,6 @@ from schema_to.cst.json_schema import ConstValue, DefaultValue, JsonSchema
 if TYPE_CHECKING:
     from dataclasses import Field
 
-    from _typeshed import DataclassInstance
-
 __all__ = [
     "BoolSpec",
     "EnumSpec",
@@ -321,12 +319,12 @@ def plan_for(node: type[CstNode]) -> NodePlan:
     entries: list[FieldPlan] = []
     has_extensions = False
     has_source_ref = False
-    for f in fields(cast("type[DataclassInstance]", node)):
+    for f in fields(node):
         if f.metadata.get("synthetic"):
             has_extensions |= f.name == "extensions"
             has_source_ref |= f.name == "source_ref"
-            continue
-        entries.append(_field_plan(f, hints[f.name]))
+        else:
+            entries.append(_field_plan(f, hints[f.name]))
     return NodePlan(
         node=node,
         entries=tuple(entries),

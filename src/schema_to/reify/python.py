@@ -57,7 +57,7 @@ class PythonReifier(Reifier[PythonModule, PythonArtifact]):
             [
                 PythonArtifact(
                     artifact_id=f"{input.name}.py",
-                    content=source.encode("utf-8"),
+                    content=source.encode(),
                     source_ids=input.source_ids,
                 )
             ]

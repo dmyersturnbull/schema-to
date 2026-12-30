@@ -55,10 +55,10 @@ def test_json_schema_pass_thru_invertible(schema: JsonLike) -> None:
 @settings(max_examples=100, suppress_health_check=[HealthCheck.too_slow])
 def test_openapi_pass_thru_invertible(openapi: JsonLike) -> None:
     """transpile(doc) and transpile(transpile(doc)) must produce identical output."""
-    doc = _make_openapi_doc(openapi)
     transpiler = PASS_THRU_OPENAPI.transpiler()
 
-    r1 = transpiler.transpile(doc)
+    doc1 = _make_openapi_doc(openapi)
+    r1 = transpiler.transpile(doc1)
     assert isinstance(r1, Ok), f"First transpile failed: {r1}"
     artifact1 = r1.value[0]
 

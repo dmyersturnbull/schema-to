@@ -42,8 +42,6 @@ from schema_to.result import Err, Ok, Result
 if TYPE_CHECKING:
     from collections.abc import Set
 
-    from _typeshed import DataclassInstance
-
     from schema_to.errors import TranspilationError
     from schema_to.parse.plan import FieldSpec
 
@@ -243,7 +241,7 @@ def _replace[N: CstNode](node: N, changes: Mapping[str, object]) -> N:
     Every CST node is a frozen dataclass, but `CstNode` is a plain ABC,
     so that relationship has to be asserted rather than inferred.
     """
-    return cast("N", replace(cast("DataclassInstance", node), **changes))
+    return cast("N", replace(node, **changes))
 
 
 def _fitting(options: Sequence[FieldSpec], value: object) -> FieldSpec | None:
