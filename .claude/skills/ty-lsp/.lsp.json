@@ -1,0 +1,10 @@
+{
+  "ty": {
+    "command": "uv",
+    "args": ["run", "--project", "${CLAUDE_PROJECT_DIR}", "ty", "server"],
+    "extensionToLanguage": {
+      ".py": "python",
+      ".pyi": "python"
+    }
+  }
+}

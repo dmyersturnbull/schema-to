@@ -185,3 +185,14 @@ override.tf.json
 !/.*/[a-z0-9_-]*.toml
 !/.*/[a-z0-9_-]*.yaml
 !/.circleci/
+
+# Claude Code and Serena
+!/.mcp.json
+!/.claude/
+/.claude/*
+!/.claude/skills/
+!/.claude/skills/*/.claude-plugin/
+!/.claude/skills/*/.lsp.json
+!/.serena/
+/.serena/*
+!/.serena/project.yml

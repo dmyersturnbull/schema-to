@@ -1,0 +1,81 @@
+project_name: schema-to
+
+# See https://oraios.github.io/serena/01-about/020_programming-languages.html#language-servers
+# `json` and `toml` are experimental.
+language_servers:
+- markdown
+- python_ty
+- yaml
+
+encoding: utf-8
+
+ignore_all_files_in_gitignore: true
+
+# See https://oraios.github.io/serena/02-usage/050_configuration.html#language-server-specific-settings
+# Here, run the `ty` locked in `uv.lock` rather than the version bundled with Serena.
+# Untrusted projects silently get the bundled version; see "Claude Code tooling" in the readme.
+ls_specific_settings:
+  python_ty:
+    ls_base_cmd:
+    - uv
+    - run
+    - --frozen
+    - ty
+
+# See https://oraios.github.io/serena/02-usage/050_configuration.html#modes
+# The full set of modes to be activated is `base_modes` (from global config) + `default_modes` + `added_modes`.
+default_modes:
+added_modes:
+
+included_apis: []
+excluded_apis: []
+
+# See https://oraios.github.io/serena/01-about/035_tools.html
+excluded_tools: []
+included_optional_tools: []
+fixed_tools: []
+
+# Max seconds per tool call for the retrieval of additional symbol information (e.g. docstring or param info).
+symbol_info_budget:
+
+# The language backend to use for this project.
+# Valid values: `LSP`, `JetBrains`
+language_backend:
+
+# The interface through which the agent accesses Serena's functionality.
+# Valid values: `tools`, `REPL`
+agent_interface:
+
+# Line ending convention to use when writing source files.
+# Valid values: `lf`, `crlf`, `native`
+line_ending: lf
+
+# List of regex patterns which, when matched, mark a memory entry as read‑only.
+# Extends the list from the global configuration, merging the two lists.
+read_only_memory_patterns: []
+
+# list of regex patterns for memories to completely ignore.
+ignored_memory_patterns: []
+
+# List of additional paths to ignore in this project.
+ignored_paths: []
+
+# list of workspace folder paths used to build Serena's symbol index (LSP backend only).
+ls_workspace_folders:
+- .
+
+# list of additional workspace folder paths for cross-package reference support.
+ls_additional_workspace_folders: []
+
+# Whether the project is in read-only mode.
+read_only: false
+
+# Initial prompt for the project, given to the agent on activating the project.
+# (In contrast, memories are loaded on demand.)
+initial_prompt: ''
+
+# Optional shell command to run before the language backend (LSP or JetBrains) is initialised.
+activation_command:
+
+# Max time in seconds to wait for activation_command to complete.
+activation_command_timeout: 180

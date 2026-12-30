@@ -147,4 +147,31 @@ Each stage has a well-defined interface, allowing custom sources, targets, and t
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+### Claude Code tooling
+
+The repository configures two code intelligence integrations for [Claude Code](https://code.claude.com/docs).
+Both need only [uv](https://docs.astral.sh/uv/) on your `PATH`, and both use the project's `.venv`, `pyproject.toml`, and locked `ty`.
+Run `uv sync`, start `claude` in the repository root, and accept the prompts to trust the folder and enable the `serena` server.
+
+- **ty language server** (`.claude/skills/ty-lsp/`):
+  Provides diagnostics after edits, go-to-definition, and find-references.
+  Claude Code does not start plugin language servers in cloud sessions, so this works only locally.
+- **[Serena](https://github.com/oraios/serena) MCP server** (`.mcp.json`, `.serena/project.yml`):
+  Provides symbol search, reference lookup, and symbol-level edits such as renames.
+  It runs in its own `uvx` environment because its pinned dependencies conflict with ours.
+
+Serena ignores a project's language server settings until you trust that project.
+Until then, it silently uses its own bundled, older `ty`.
+To use the locked version, add the absolute path of your clone to `~/.serena/serena_config.yml`, which Serena creates on first run,
+and then restart Claude Code:
+
+```yaml
+trusted_project_path_patterns:
+  - "/path/to/schema-to"
+```
+
+By default, Serena exposes a single `serena_repl` tool that executes Python code, including shell commands and file writes.
+Think twice before allowing it permanently.
+To get a separate tool per operation instead, set `agent_interface: tools` in `.serena/project.local.yml`.
+
 This project is licensed under the MIT License. See [LICENSE](LICENSE.txt) for details.
