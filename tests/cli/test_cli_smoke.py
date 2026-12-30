@@ -1,6 +1,7 @@
 """CLI smoke tests: invoke the real `schema-to` binary and verify output files."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +22,8 @@ def _run(*args: str, cwd: Path | None = None) -> CompletedProcess[str]:
         text=True,
         check=False,
         cwd=cwd,
+        # Typer forces color on GitHub Actions, which splits option names with escape codes.
+        env={**os.environ, "_TYPER_FORCE_DISABLE_TERMINAL": "1"},
     )
 
 
