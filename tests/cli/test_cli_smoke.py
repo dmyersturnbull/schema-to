@@ -102,9 +102,9 @@ def test_cli_unsupported_target_exits_nonzero(tmp_path: Path) -> None:
     schema = {"type": "object"}
     input_file = tmp_path / "schema.json"
     input_file.write_text(json.dumps(schema))
-    result = _run(str(input_file), "--to", "typescript")
+    result = _run(str(input_file), "--as", "typescript")
     _check_retcode(result, 2)
-    assert "Invalid value for '-t' / '--to':" in result.stderr
+    assert "Invalid value for '-a' / '--as':" in result.stderr
 
 
 @pytest.mark.parametrize("flag", ["--help"])
@@ -125,7 +125,7 @@ def test_cli_fastapi_named_templates(tmp_path: Path) -> None:
     ]
     result = _run(
         str(_PG_EXAMPLE / "things.openapi.yaml"),
-        "--to",
+        "--as",
         "fastapi",
         "--output",
         str(tmp_path),
@@ -155,7 +155,7 @@ def test_cli_roots_restricts_generated_defs(tmp_path: Path) -> None:
     output_dir.mkdir()
 
     result = _run(
-        str(input_file), "--to", "pydantic", "--output", str(output_dir), "--roots", "Kept"
+        str(input_file), "--as", "pydantic", "--output", str(output_dir), "--roots", "Kept"
     )
     _check_retcode(result)
 
@@ -172,13 +172,13 @@ def test_cli_unknown_template_spec_exits_nonzero(tmp_path: Path) -> None:
     schema = {"openapi": "3.1.0", "info": {"title": "x", "version": "1"}, "paths": {}}
     input_file = tmp_path / "api.json"
     input_file.write_text(json.dumps(schema))
-    result = _run(str(input_file), "--to", "fastapi", "--template", "noequals")
+    result = _run(str(input_file), "--as", "fastapi", "--template", "noequals")
     _check_retcode(result, 2)
     assert "Invalid value for '--template'" in result.stderr
 
 
 def test_cli_json_schema_extracts_openapi_components(tmp_path: Path) -> None:
-    """`--to json-schema` writes each `components/schemas` entry as its own file."""
+    """`--as json-schema` writes each `components/schemas` entry as its own file."""
     openapi = {
         "openapi": "3.1.0",
         "info": {"title": "Test", "version": "1.0"},
@@ -195,7 +195,7 @@ def test_cli_json_schema_extracts_openapi_components(tmp_path: Path) -> None:
     output_dir = tmp_path / "out"
     output_dir.mkdir()
 
-    result = _run(str(input_file), "--to", "json-schema", "--output", str(output_dir))
+    result = _run(str(input_file), "--as", "json-schema", "--output", str(output_dir))
     _check_retcode(result)
 
     _check_files(output_dir, {"User.schema.json", "Group.schema.json"})
@@ -232,9 +232,9 @@ def test_cli_schema_map_recursive_relative_dir_resolves_refs(
     _write_ref_tree(tmp_path)
     result = _run(
         directory.format(name=tmp_path.name),
-        "--schema-map",
+        "--map",
         "-r",
-        "--to",
+        "--as",
         "pydantic",
         "--output",
         "out",

@@ -27,7 +27,7 @@ class Route:
     """A target name plus everything `TranspilerRouter` needs to build it.
 
     Attributes:
-        target: The `--to` target name.
+        target: The `--as` target name.
         selects: The `RawDoc` subclass the wanted transpiler consumes.
             A target may be routed to more than one, e.g. `pass-thru`.
         output_media_type: Encoding of the artifacts the target emits.

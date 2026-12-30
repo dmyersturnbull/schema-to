@@ -15,7 +15,7 @@ Register each template by name with
 and transpile with the plain `fastapi` target:
 
 ```bash
-schema-to --to fastapi \
+schema-to --as fastapi \
   --template list=examples/postgres/templates/list.py.jinja \
   --template get=examples/postgres/templates/get.py.jinja \
   --template put=examples/postgres/templates/put.py.jinja \
